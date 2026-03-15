@@ -1,0 +1,250 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f2f5;
+    color: #333;
+    padding: 32px 16px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+header h1 {
+    font-size: 28px;
+    color: #111;
+    letter-spacing: 0.5px;
+}
+
+.subtitle {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #666;
+}
+
+main {
+    max-width: 840px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #444;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+}
+
+input[type="text"].invalid {
+    border-color: #e74c3c;
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.15);
+}
+
+input[type="text"].valid {
+    border-color: #27ae60;
+    box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.15);
+}
+
+.hint {
+    font-size: 12px;
+    color: #999;
+}
+
+.bit-counter {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 500;
+    color: #fff;
+    background: #aaa;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    transition: background 0.2s;
+}
+
+.bit-counter.full {
+    background: #27ae60;
+}
+
+.file-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.file-name {
+    font-size: 13px;
+    color: #888;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 400px;
+}
+
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: filter 0.15s, transform 0.1s;
+}
+
+button:hover {
+    filter: brightness(0.92);
+}
+
+button:active {
+    filter: brightness(0.82);
+    transform: scale(0.98);
+}
+
+#btnEncrypt {
+    background: #27ae60;
+    color: #fff;
+}
+
+#btnOpen {
+    background: #7f8c8d;
+    color: #fff;
+}
+
+#btnSave {
+    background: #e67e22;
+    color: #fff;
+}
+
+.binary-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.binary-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.binary-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.binary-label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #444;
+}
+
+.binary-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+.source-badge {
+    background: #eaf4fd;
+    color: #2980b9;
+}
+.key-badge {
+    background: #fef9e7;
+    color: #d4ac0d;
+}
+
+.result-badge {
+    background: #eafaf1;
+    color: #1e8449;
+}
+
+.binary-area {
+    width: 100%;
+    min-height: 110px;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.7;
+    background: #fafafa;
+    color: #555;
+    resize: vertical;
+    cursor: default;
+    word-break: break-all;
+}
+
+.binary-area:focus {
+    outline: none;
+}
+
+.mono {
+    font-family: 'Consolas', 'Courier New', monospace;
+    letter-spacing: 0.5px;
+}
+
+#toast {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: #e74c3c;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+#toast.show {
+    opacity: 1;
+    pointer-events: auto;
+}

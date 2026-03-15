@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru-BY" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <title>LFSR Шифратор</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>LFSR Потоковое шифрование</h1>
+        <p class="subtitle">Примитивный многочлен P(x) = x<sup>37</sup> + x<sup>12</sup> + x<sup>10</sup> + x<sup>2</sup> + 1</p>
+    </header>
+    <main>
+        <div class="form-group">
+            <label for="registerInput">
+                Начальное состояние регистра
+                <span class="bit-counter" id="bitCounter">0 / 37</span>
+            </label>
+            <input
+                    type="text"
+                    id="registerInput"
+                    class="mono"
+                    placeholder="Введите 37 бит (только 0 и 1)"
+                    maxlength="37"
+                    autocomplete="off"
+                    spellcheck="false"
+            >
+            <span class="hint">Допустимые символы: 0 и 1. Длина — ровно 37 символов.</span>
+        </div>
+        <div class="form-group">
+            <label>Исходный файл</label>
+            <div class="file-row">
+                <button id="btnOpen" type="button">Открыть файл</button>
+                <span class="file-name" id="fileName">Файл не выбран</span>
+                <input type="file" id="fileInput" style="display:none">
+            </div>
+        </div>
+        <div class="btn-group">
+            <button id="btnEncrypt" type="button">Зашифровать / Расшифровать</button>
+        </div>
+        <div class="binary-panel">
+            <div class="binary-block">
+                <div class="binary-header">
+                    <span class="binary-label">Исходный файл (биты)</span>
+                    <span class="binary-badge source-badge">Источник</span>
+                </div>
+                <textarea
+                        id="bitsOriginal"
+                        class="binary-area mono"
+                        readonly>
+                    </textarea>
+            </div>
+            <div class="binary-block">
+                <div class="binary-header">
+                    <span class="binary-label">Ключевая последовательность (биты)</span>
+                    <span class="binary-badge key-badge">LFSR-ключ</span>
+                </div>
+                <textarea
+                        id="bitsKey"
+                        class="binary-area mono"
+                        readonly>
+                    </textarea>
+            </div>
+            <div class="binary-block">
+                <div class="binary-header">
+                    <span class="binary-label">Результат (биты)</span>
+                    <span class="binary-badge result-badge">Результат</span>
+                </div>
+                <textarea
+                        id="bitsResult"
+                        class="binary-area mono"
+                        readonly>
+                    </textarea>
+            </div>
+        </div>
+        <div class="btn-group">
+            <button id="btnSave" type="button">Сохранить результат</button>
+        </div>
+    </main>
+    <div id="toast"></div>
+    <script src="index.js"></script>
+</body>
+</html>
